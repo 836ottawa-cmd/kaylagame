@@ -1,0 +1,504 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Kayla 💘 Damon</title>
+  <style>
+    :root{
+      --bg1:#ff7eb3;
+      --bg2:#ff758c;
+      --card:#ffffffee;
+      --ink:#2b1b2a;
+      --muted:#5b3a57;
+      --accent:#ff2d7a;
+      --accent2:#7c3aed;
+      --shadow: 0 18px 50px rgba(0,0,0,.18);
+      --radius: 22px;
+    }
+    *{ box-sizing:border-box; }
+    body{
+      margin:0;
+      min-height:100vh;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      color:var(--ink);
+      background: radial-gradient(1200px 600px at 20% 10%, rgba(255,255,255,.35), transparent 60%),
+                  linear-gradient(135deg, var(--bg1), var(--bg2));
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:22px;
+      overflow-x:hidden;
+    }
+
+    /* Floating hearts */
+    .hearts{
+      position:fixed;
+      inset:0;
+      pointer-events:none;
+      overflow:hidden;
+      z-index:0;
+    }
+    .heart{
+      position:absolute;
+      width:14px;
+      height:14px;
+      transform: rotate(45deg);
+      opacity:.22;
+      animation: floatUp linear forwards;
+      filter: blur(.2px);
+    }
+    .heart::before,
+    .heart::after{
+      content:"";
+      position:absolute;
+      width:14px;
+      height:14px;
+      border-radius:50%;
+      background: currentColor;
+    }
+    .heart{ background: currentColor; }
+    .heart::before{ left:-7px; top:0; }
+    .heart::after{ left:0; top:-7px; }
+
+    @keyframes floatUp{
+      from{ transform: translateY(20vh) rotate(45deg); }
+      to{ transform: translateY(-120vh) rotate(45deg); }
+    }
+
+    .wrap{
+      width:min(720px, 100%);
+      position:relative;
+      z-index:1;
+    }
+
+    .card{
+      background:var(--card);
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+      padding:22px;
+      backdrop-filter: blur(8px);
+      border:1px solid rgba(255,255,255,.5);
+    }
+
+    .top{
+      display:flex;
+      align-items:flex-start;
+      justify-content:space-between;
+      gap:12px;
+      flex-wrap:wrap;
+    }
+
+    h1{
+      margin:0;
+      font-size: clamp(1.35rem, 2.8vw, 2rem);
+      letter-spacing:.2px;
+      line-height:1.15;
+    }
+    .subtitle{
+      margin:.35rem 0 0;
+      color:var(--muted);
+      font-size:.98rem;
+    }
+
+    .badge{
+      background: rgba(255,45,122,.12);
+      color: #7b0f36;
+      border:1px solid rgba(255,45,122,.28);
+      padding:8px 10px;
+      border-radius:999px;
+      font-size:.9rem;
+      display:flex;
+      align-items:center;
+      gap:8px;
+      user-select:none;
+    }
+
+    .grid{
+      display:grid;
+      grid-template-columns: 1fr;
+      gap:14px;
+      margin-top:16px;
+    }
+
+    .panel{
+      border-radius:18px;
+      border:1px solid rgba(0,0,0,.06);
+      background: rgba(255,255,255,.7);
+      padding:14px;
+    }
+
+    label{
+      display:block;
+      font-weight:700;
+      margin-bottom:10px;
+      font-size:1rem;
+    }
+
+    .sliderRow{
+      display:flex;
+      gap:12px;
+      align-items:center;
+      flex-wrap:wrap;
+    }
+
+    input[type="range"]{
+      width: min(520px, 100%);
+      accent-color: var(--accent);
+    }
+
+    .pill{
+      min-width: 92px;
+      text-align:center;
+      padding:10px 12px;
+      border-radius:999px;
+      border:1px solid rgba(0,0,0,.08);
+      background:#fff;
+      font-weight:800;
+      letter-spacing:.3px;
+    }
+
+    .ticks{
+      display:flex;
+      justify-content:space-between;
+      font-size:.82rem;
+      color:var(--muted);
+      margin-top:6px;
+      padding:0 2px;
+      user-select:none;
+    }
+
+    .reaction{
+      margin-top:12px;
+      padding:12px 12px;
+      border-radius:14px;
+      background: linear-gradient(135deg, rgba(124,58,237,.10), rgba(255,45,122,.10));
+      border:1px solid rgba(124,58,237,.14);
+      color:#3a1741;
+      font-weight:650;
+    }
+
+    .actions{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      margin-top:12px;
+    }
+
+    button{
+      border:0;
+      border-radius:999px;
+      padding:12px 14px;
+      font-weight:800;
+      cursor:pointer;
+      transition: transform .06s ease;
+      user-select:none;
+    }
+    button:active{ transform: translateY(1px) scale(.99); }
+
+    .primary{
+      background: linear-gradient(135deg, var(--accent), #ff5ea6);
+      color:white;
+      box-shadow: 0 14px 28px rgba(255,45,122,.22);
+    }
+    .ghost{
+      background: rgba(255,255,255,.7);
+      border:1px solid rgba(0,0,0,.10);
+      color:var(--ink);
+    }
+
+    .poem{
+      white-space:pre-line;
+      line-height:1.45;
+      color:#311a35;
+      font-size:1rem;
+    }
+
+    .footer{
+      margin-top:14px;
+      display:flex;
+      justify-content:space-between;
+      gap:12px;
+      flex-wrap:wrap;
+      color:var(--muted);
+      font-size:.9rem;
+    }
+
+    .counter{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      align-items:center;
+    }
+    .chip{
+      border-radius:999px;
+      padding:8px 10px;
+      border:1px solid rgba(0,0,0,.10);
+      background: rgba(255,255,255,.75);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .toast{
+      position:fixed;
+      bottom:18px;
+      left:50%;
+      transform:translateX(-50%);
+      background:rgba(0,0,0,.78);
+      color:white;
+      padding:10px 12px;
+      border-radius:12px;
+      font-size:.92rem;
+      opacity:0;
+      pointer-events:none;
+      transition: opacity .2s ease;
+      z-index:5;
+    }
+    .toast.show{ opacity:1; }
+
+    /* Little sparkle burst */
+    .sparkle{
+      position:absolute;
+      inset:0;
+      pointer-events:none;
+    }
+    .spark{
+      position:absolute;
+      width:6px;height:6px;
+      border-radius:50%;
+      background: rgba(255,45,122,.6);
+      animation: pop .7s ease forwards;
+    }
+    @keyframes pop{
+      from{ transform: translate(0,0) scale(1); opacity:1; }
+      to{ transform: translate(var(--dx), var(--dy)) scale(0.2); opacity:0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="hearts" id="hearts"></div>
+
+  <div class="wrap">
+    <div class="card">
+      <div class="top">
+        <div>
+          <h1>Kayla, how much do you love me? 💘</h1>
+          <p class="subtitle">Slide the love-meter. I promise this test is open-book (the book is my heart).</p>
+        </div>
+        <div class="badge" title="A tiny web Valentine">
+          <span>💌</span>
+          <span id="badgeText">Love Meter v1.0</span>
+        </div>
+      </div>
+
+      <div class="grid">
+        <div class="panel">
+          <label for="loveRange">Love Level (1–10)</label>
+
+          <div class="sliderRow">
+            <input id="loveRange" type="range" min="1" max="10" step="1" value="7" list="tickmarks" />
+            <div class="pill" id="loveValue">7/10</div>
+          </div>
+
+          <div class="ticks" aria-hidden="true">
+            <span>1</span><span>2</span><span>3</span><span>4</span><span>5</span>
+            <span>6</span><span>7</span><span>8</span><span>9</span><span>10</span>
+          </div>
+
+          <div class="reaction" id="reactionText">That’s the “I’m smiling and pretending I’m chill about it” level 😌💗</div>
+
+          <div class="actions">
+            <button class="primary" id="lockBtn">Lock it in 💞</button>
+            <button class="ghost" id="shareBtn">Copy a cute message 📋</button>
+          </div>
+
+          <div class="sparkle" id="sparkle"></div>
+        </div>
+
+        <div class="panel">
+          <label>Little poem, just for us</label>
+          <div class="poem" id="poem">
+Kayla,
+You’re the warm light in the kitchen at midnight,
+the “you good?” text that lands like a blanket.
+You turn regular days into soft miracles,
+and my loud brain into quiet.
+
+If love had a sound,
+it’d be you laughing in the next room,
+and me thinking:
+yeah. this is home.
+
+Always,
+Damon 💗
+          </div>
+        </div>
+
+        <div class="panel">
+          <label>Visitor counter</label>
+          <div class="counter">
+            <div class="chip">This device visits: <strong id="localVisits">1</strong></div>
+            <div class="chip">Global visits: <strong id="globalVisits">…</strong></div>
+          </div>
+          <p class="subtitle" style="margin-top:10px;">
+            Note: “Global visits” needs a tiny online counter service. If it can’t load, it falls back quietly.
+          </p>
+        </div>
+      </div>
+
+      <div class="footer">
+        <div>Made with 💗 and a suspicious amount of pink.</div>
+        <div id="timestamp"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">Copied!</div>
+
+  <script>
+    // ---------- Hearts background ----------
+    const heartsWrap = document.getElementById('hearts');
+    function spawnHeart(){
+      const h = document.createElement('div');
+      h.className = 'heart';
+      const left = Math.random() * 100;
+      const size = 10 + Math.random() * 18;
+      const duration = 6 + Math.random() * 10;
+      const huePick = Math.random();
+      h.style.left = left + 'vw';
+      h.style.bottom = (-10 - Math.random()*20) + 'vh';
+      h.style.width = size + 'px';
+      h.style.height = size + 'px';
+      h.style.animationDuration = duration + 's';
+      h.style.color = huePick < 0.6 ? 'rgba(255,45,122,.9)' : 'rgba(124,58,237,.9)';
+      heartsWrap.appendChild(h);
+      setTimeout(() => h.remove(), duration * 1000 + 500);
+    }
+    for(let i=0;i<18;i++) setTimeout(spawnHeart, i*250);
+    setInterval(spawnHeart, 550);
+
+    // ---------- Slider logic ----------
+    const range = document.getElementById('loveRange');
+    const valuePill = document.getElementById('loveValue');
+    const reaction = document.getElementById('reactionText');
+    const badgeText = document.getElementById('badgeText');
+    const sparkle = document.getElementById('sparkle');
+
+    const reactions = {
+      1: "One?? That’s not love, that’s customer service 😭",
+      2: "Two. Noted. I will now be extra cute for redemption points 🥺",
+      3: "Three… I can work with this. I’ll bring snacks and compliments 🍓",
+      4: "Four. That’s ‘I tolerate your nonsense’ and honestly? I respect it 😌",
+      5: "Five is balanced. Like a romantic spreadsheet 📊💗",
+      6: "Six… that’s a lil spark. I felt that. I did 😏",
+      7: "That’s the “I’m smiling and pretending I’m chill about it” level 😌💗",
+      8: "Eight! Okay okay. Someone’s got the heart-eyes installed 😍",
+      9: "Nine?! That’s ‘tell the world’ love. Loud and proud 📣💞",
+      10:"TEN. This is a full-blown, no-notes, soulmate situation 🥰🔥"
+    };
+
+    function updateUI(){
+      const v = Number(range.value);
+      valuePill.textContent = `${v}/10`;
+      reaction.textContent = reactions[v] || "Love detected 💗";
+      badgeText.textContent = `Love Meter: ${v}/10`;
+      document.title = `Kayla 💘 Damon (${v}/10)`;
+    }
+    range.addEventListener('input', updateUI);
+    updateUI();
+
+    // ---------- Lock-in button + sparkle burst ----------
+    function burst(){
+      const rect = sparkle.getBoundingClientRect();
+      const x0 = rect.width * 0.85;
+      const y0 = rect.height * 0.25;
+      for(let i=0;i<18;i++){
+        const s = document.createElement('div');
+        s.className = 'spark';
+        const angle = Math.random() * Math.PI * 2;
+        const dist = 30 + Math.random() * 60;
+        const dx = Math.cos(angle) * dist;
+        const dy = Math.sin(angle) * dist;
+        s.style.left = x0 + 'px';
+        s.style.top = y0 + 'px';
+        s.style.setProperty('--dx', dx + 'px');
+        s.style.setProperty('--dy', dy + 'px');
+        sparkle.appendChild(s);
+        setTimeout(()=>s.remove(), 800);
+      }
+    }
+
+    document.getElementById('lockBtn').addEventListener('click', () => {
+      const v = Number(range.value);
+      burst();
+      const lines = [
+        `Kayla locked in a ${v}/10 love level 💘`,
+        v >= 9 ? "Diagnosis: hopelessly adorable." : (v <= 3 ? "Diagnosis: I owe you snacks and foot rubs." : "Diagnosis: solid romance, excellent vibes.")
+      ];
+      toast(lines.join(" "));
+    });
+
+    // ---------- Share / copy ----------
+    const toastEl = document.getElementById('toast');
+    function toast(msg){
+      toastEl.textContent = msg;
+      toastEl.classList.add('show');
+      setTimeout(()=>toastEl.classList.remove('show'), 1800);
+    }
+
+    document.getElementById('shareBtn').addEventListener('click', async () => {
+      const v = Number(range.value);
+      const msg = `Kayla, official love reading: ${v}/10 💘\n\n(P.S. You’re my favorite person.)\n\n— Damon`;
+      try{
+        await navigator.clipboard.writeText(msg);
+        toast("Copied a cute message 📋💗");
+      }catch(e){
+        // fallback
+        const ta = document.createElement('textarea');
+        ta.value = msg;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        ta.remove();
+        toast("Copied (fallback) 📋💗");
+      }
+    });
+
+    // ---------- Timestamp ----------
+    const stamp = new Date();
+    document.getElementById('timestamp').textContent =
+      stamp.toLocaleString(undefined, { weekday:'short', month:'short', day:'numeric', year:'numeric', hour:'numeric', minute:'2-digit' });
+
+    // ---------- Visitor counter ----------
+    // Local counter (works everywhere)
+    const localKey = "valentine_kayla_love_visits_v1";
+    const localVisitsEl = document.getElementById('localVisits');
+    let localCount = Number(localStorage.getItem(localKey) || "0");
+    localCount += 1;
+    localStorage.setItem(localKey, String(localCount));
+    localVisitsEl.textContent = localCount;
+
+    // Optional global counter (best-effort; may fail on some networks/hosts)
+    const globalVisitsEl = document.getElementById('globalVisits');
+
+    // Change these to anything unique for your page:
+    const namespace = "krick-valentine";
+    const key = "kayla-love-meter";
+
+    async function loadGlobalCounter(){
+      try{
+        // Public counter API (no backend needed). If blocked/unavailable, we fallback gracefully.
+        const url = `https://api.countapi.xyz/hit/${encodeURIComponent(namespace)}/${encodeURIComponent(key)}`;
+        const res = await fetch(url, { cache: "no-store" });
+        if(!res.ok) throw new Error("Counter API not ok");
+        const data = await res.json();
+        if(typeof data.value !== "number") throw new Error("Unexpected counter response");
+        globalVisitsEl.textContent = data.value.toLocaleString();
+      }catch(err){
+        // fallback: show local count as a placeholder
+        globalVisitsEl.textContent = "offline";
+      }
+    }
+    loadGlobalCounter();
+  </script>
+</body>
+</html>
